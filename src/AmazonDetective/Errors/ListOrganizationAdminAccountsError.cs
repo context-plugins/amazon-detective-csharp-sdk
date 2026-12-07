@@ -1,0 +1,107 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Threading.Tasks;
+using AmazonDetective.Core.ErrorResponse;
+using AmazonDetective.Core.Models;
+using AmazonDetective.Models;
+
+namespace AmazonDetective.Errors;
+
+public sealed class ListOrganizationAdminAccountsError : ApiError
+{
+    private readonly Optional<AccessDeniedException> _accessDeniedExceptionValue;
+
+    private readonly Optional<InternalServerException> _internalServerExceptionValue;
+
+    private readonly Optional<TooManyRequestsException> _tooManyRequestsExceptionValue;
+
+    private readonly Optional<ValidationExceptionModel> _validationExceptionModelValue;
+
+    private ListOrganizationAdminAccountsError(Optional<AccessDeniedException> accessDeniedExceptionValue,
+        Optional<InternalServerException> internalServerExceptionValue,
+        Optional<TooManyRequestsException> tooManyRequestsExceptionValue,
+        Optional<ValidationExceptionModel> validationExceptionModelValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _accessDeniedExceptionValue = accessDeniedExceptionValue;
+        _internalServerExceptionValue = internalServerExceptionValue;
+        _tooManyRequestsExceptionValue = tooManyRequestsExceptionValue;
+        _validationExceptionModelValue = validationExceptionModelValue;
+    }
+
+    private static ListOrganizationAdminAccountsError AsAccessDeniedException(AccessDeniedException value) =>
+        new(Optional<AccessDeniedException>.Some(value), default, default, default, default);
+
+    private static ListOrganizationAdminAccountsError AsInternalServerException(InternalServerException value) =>
+        new(default, Optional<InternalServerException>.Some(value), default, default, default);
+
+    private static ListOrganizationAdminAccountsError AsTooManyRequestsException(TooManyRequestsException value) =>
+        new(default, default, Optional<TooManyRequestsException>.Some(value), default, default);
+
+    private static ListOrganizationAdminAccountsError AsValidationExceptionModel(ValidationExceptionModel value) =>
+        new(default, default, default, Optional<ValidationExceptionModel>.Some(value), default);
+
+    private static ListOrganizationAdminAccountsError AsFallback(RawError value) =>
+        new(default, default, default, default, Optional<RawError>.Some(value));
+
+    public bool TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value) =>
+        _accessDeniedExceptionValue.TryGetValue(out value);
+
+    public bool TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value) =>
+        _internalServerExceptionValue.TryGetValue(out value);
+
+    public bool TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value) =>
+        _tooManyRequestsExceptionValue.TryGetValue(out value);
+
+    public bool TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value) =>
+        _validationExceptionModelValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<AccessDeniedException, TResult> onAccessDeniedException,
+        Func<InternalServerException, TResult> onInternalServerException,
+        Func<TooManyRequestsException, TResult> onTooManyRequestsException,
+        Func<ValidationExceptionModel, TResult> onValidationExceptionModel,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetAccessDeniedException(out var accessDeniedExceptionValue) => onAccessDeniedException(
+                accessDeniedExceptionValue),
+            _ when TryGetInternalServerException(out var internalServerExceptionValue) => onInternalServerException(
+                internalServerExceptionValue),
+            _ when TryGetTooManyRequestsException(out var tooManyRequestsExceptionValue) => onTooManyRequestsException(
+                tooManyRequestsExceptionValue),
+            _ when TryGetValidationExceptionModel(out var validationExceptionModelValue) => onValidationExceptionModel(
+                validationExceptionModelValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(ListOrganizationAdminAccountsError)} holds no value.")
+        };
+
+    public void Match(Action<AccessDeniedException> onAccessDeniedException,
+        Action<InternalServerException> onInternalServerException,
+        Action<TooManyRequestsException> onTooManyRequestsException,
+        Action<ValidationExceptionModel> onValidationExceptionModel,
+        Action<RawError> otherwise)
+    {
+        if (TryGetAccessDeniedException(out var accessDeniedExceptionValue)) onAccessDeniedException(
+            accessDeniedExceptionValue);
+        else if (TryGetInternalServerException(out var internalServerExceptionValue)) onInternalServerException(
+            internalServerExceptionValue);
+        else if (TryGetTooManyRequestsException(out var tooManyRequestsExceptionValue)) onTooManyRequestsException(
+            tooManyRequestsExceptionValue);
+        else if (TryGetValidationExceptionModel(out var validationExceptionModelValue)) onValidationExceptionModel(
+            validationExceptionModelValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(ListOrganizationAdminAccountsError)} holds no value.");
+    }
+
+    private static Task<ListOrganizationAdminAccountsError> Create(FailedResponse response) =>
+        response.StatusCode switch
+        {
+            400 => response.Json<ValidationExceptionModel>().As(AsValidationExceptionModel),
+            403 => response.Json<AccessDeniedException>().As(AsAccessDeniedException),
+            429 => response.Json<TooManyRequestsException>().As(AsTooManyRequestsException),
+            500 => response.Json<InternalServerException>().As(AsInternalServerException),
+            _ => response.RawBody().As(AsFallback)
+        };
+
+    internal static ApiErrorResponse<ListOrganizationAdminAccountsError> Response { get; } = new(Create);
+}
