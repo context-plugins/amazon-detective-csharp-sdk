@@ -11,6 +11,7 @@ Accessor: `client.Organizations` · Source: `src/AmazonDetective/Api/Organizatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeOrganizationConfiguration(DescribeOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeOrganizationConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeOrganizationConfigurationResponse, DescribeOrganizationConfigurationError>> DescribeOrganizationConfigurationAsResult(DescribeOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeOrganizationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Organizations` · Source: `src/AmazonDetective/Api/Organizatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DisableOrganizationAdminAccount(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisableOrganizationAdminAccountError>> DisableOrganizationAdminAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisableOrganizationAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Organizations` · Source: `src/AmazonDetective/Api/Organizatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `EnableOrganizationAdminAccount(EnableOrganizationAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, EnableOrganizationAdminAccountError>> EnableOrganizationAdminAccountAsResult(EnableOrganizationAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnableOrganizationAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Organizations` · Source: `src/AmazonDetective/Api/Organizatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListOrganizationAdminAccounts(ListOrganizationAdminAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListOrganizationAdminAccountsResponse`
+- **Result**: `Task<ApiResult<ListOrganizationAdminAccountsResponse, ListOrganizationAdminAccountsError>> ListOrganizationAdminAccountsAsResult(ListOrganizationAdminAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOrganizationAdminAccountsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.Organizations` · Source: `src/AmazonDetective/Api/Organizatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateOrganizationConfiguration(UpdateOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateOrganizationConfigurationError>> UpdateOrganizationConfigurationAsResult(UpdateOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateOrganizationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

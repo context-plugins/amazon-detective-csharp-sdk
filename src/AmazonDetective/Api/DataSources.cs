@@ -54,6 +54,32 @@ public sealed class DataSources
             cancellationToken);
 
     /// <summary>
+    /// Batch Get Graph Member Datasources
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetGraphMemberDatasourcesResponse"/> of <see cref="BatchGetGraphMemberDatasourcesError"/> instance.</returns>
+    /// <remarks>
+    /// Gets data source package information for the behavior graph.
+    /// </remarks>
+    public Task<ApiResult<BatchGetGraphMemberDatasourcesResponse, BatchGetGraphMemberDatasourcesError>> BatchGetGraphMemberDatasourcesAsResult(BatchGetGraphMemberDatasourcesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/graph/datasources/get"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchGetGraphMemberDatasourcesResponse>(),
+            BatchGetGraphMemberDatasourcesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Batch Get Membership Datasources
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class DataSources
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/membership/datasources/get"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchGetMembershipDatasourcesResponse>(),
+            BatchGetMembershipDatasourcesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Batch Get Membership Datasources
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetMembershipDatasourcesResponse"/> of <see cref="BatchGetMembershipDatasourcesError"/> instance.</returns>
+    /// <remarks>
+    /// Gets information on the data source package history for an account.
+    /// </remarks>
+    public Task<ApiResult<BatchGetMembershipDatasourcesResponse, BatchGetMembershipDatasourcesError>> BatchGetMembershipDatasourcesAsResult(BatchGetMembershipDatasourcesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/membership/datasources/get"),
             [],
             [],
@@ -108,6 +160,32 @@ public sealed class DataSources
             cancellationToken);
 
     /// <summary>
+    /// List Datasource Packages
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListDatasourcePackagesResponse"/> of <see cref="ListDatasourcePackagesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists data source packages in the behavior graph.
+    /// </remarks>
+    public Task<ApiResult<ListDatasourcePackagesResponse, ListDatasourcePackagesError>> ListDatasourcePackagesAsResult(ListDatasourcePackagesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/graph/datasources/list"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListDatasourcePackagesResponse>(),
+            ListDatasourcePackagesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Datasource Packages
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class DataSources
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/graph/datasources/update"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            UpdateDatasourcePackagesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Datasource Packages
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UpdateDatasourcePackagesError"/> instance.</returns>
+    /// <remarks>
+    /// Starts a data source package for the Detective behavior graph.
+    /// </remarks>
+    public Task<ApiResult<string, UpdateDatasourcePackagesError>> UpdateDatasourcePackagesAsResult(UpdateDatasourcePackagesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/graph/datasources/update"),
             [],
             [],

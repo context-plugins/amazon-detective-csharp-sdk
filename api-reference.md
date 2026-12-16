@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,31 @@ catch (ApiException<BatchGetGraphMemberDatasourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSources.BatchGetGraphMemberDatasourcesAsResult(
+    new BatchGetGraphMemberDatasourcesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetGraphMemberDatasourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +92,8 @@ catch (ApiException<BatchGetGraphMemberDatasourcesError> ex)
 **OnSuccess**: <code>[BatchGetGraphMemberDatasourcesResponse](src/AmazonDetective/Models/BatchGetGraphMemberDatasourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[BatchGetGraphMemberDatasourcesError](src/AmazonDetective/Errors/BatchGetGraphMemberDatasourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetGraphMemberDatasourcesResponse, BatchGetGraphMemberDatasourcesError&gt;&gt; BatchGetGraphMemberDatasourcesAsResult(BatchGetGraphMemberDatasourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +142,30 @@ catch (ApiException<BatchGetMembershipDatasourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSources.BatchGetMembershipDatasourcesAsResult(new BatchGetMembershipDatasourcesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetMembershipDatasourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +184,8 @@ catch (ApiException<BatchGetMembershipDatasourcesError> ex)
 **OnSuccess**: <code>[BatchGetMembershipDatasourcesResponse](src/AmazonDetective/Models/BatchGetMembershipDatasourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[BatchGetMembershipDatasourcesError](src/AmazonDetective/Errors/BatchGetMembershipDatasourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetMembershipDatasourcesResponse, BatchGetMembershipDatasourcesError&gt;&gt; BatchGetMembershipDatasourcesAsResult(BatchGetMembershipDatasourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -181,6 +234,30 @@ catch (ApiException<ListDatasourcePackagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSources.ListDatasourcePackagesAsResult(new ListDatasourcePackagesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDatasourcePackagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -199,6 +276,8 @@ catch (ApiException<ListDatasourcePackagesError> ex)
 **OnSuccess**: <code>[ListDatasourcePackagesResponse](src/AmazonDetective/Models/ListDatasourcePackagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListDatasourcePackagesError](src/AmazonDetective/Errors/ListDatasourcePackagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDatasourcePackagesResponse, ListDatasourcePackagesError&gt;&gt; ListDatasourcePackagesAsResult(ListDatasourcePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -247,6 +326,30 @@ catch (ApiException<UpdateDatasourcePackagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSources.UpdateDatasourcePackagesAsResult(new UpdateDatasourcePackagesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -265,6 +368,8 @@ catch (ApiException<UpdateDatasourcePackagesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[UpdateDatasourcePackagesError](src/AmazonDetective/Errors/UpdateDatasourcePackagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateDatasourcePackagesError&gt;&gt; UpdateDatasourcePackagesAsResult(UpdateDatasourcePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -317,6 +422,31 @@ catch (ApiException<BatchGetGraphMemberDatasources2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.BatchGetGraphMemberDatasources2AsResult(
+    new BatchGetGraphMemberDatasources2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetGraphMemberDatasourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -335,6 +465,8 @@ catch (ApiException<BatchGetGraphMemberDatasources2Error> ex)
 **OnSuccess**: <code>[BatchGetGraphMemberDatasourcesResponse](src/AmazonDetective/Models/BatchGetGraphMemberDatasourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[BatchGetGraphMemberDatasources2Error](src/AmazonDetective/Errors/BatchGetGraphMemberDatasources2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetGraphMemberDatasourcesResponse, BatchGetGraphMemberDatasources2Error&gt;&gt; BatchGetGraphMemberDatasources2AsResult(BatchGetGraphMemberDatasources2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -383,6 +515,30 @@ catch (ApiException<CreateGraphError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.CreateGraphAsResult(new CreateGraphRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGraphResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetServiceQuotaExceededException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ServiceQuotaExceededException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -401,6 +557,8 @@ catch (ApiException<CreateGraphError> ex)
 **OnSuccess**: <code>[CreateGraphResponse](src/AmazonDetective/Models/CreateGraphResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[CreateGraphError](src/AmazonDetective/Errors/CreateGraphError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGraphResponse, CreateGraphError&gt;&gt; CreateGraphAsResult(CreateGraphRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -449,6 +607,30 @@ catch (ApiException<CreateMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.CreateMembersAsResult(new CreateMembersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -467,6 +649,8 @@ catch (ApiException<CreateMembersError> ex)
 **OnSuccess**: <code>[CreateMembersResponse](src/AmazonDetective/Models/CreateMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[CreateMembersError](src/AmazonDetective/Errors/CreateMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMembersResponse, CreateMembersError&gt;&gt; CreateMembersAsResult(CreateMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -515,6 +699,30 @@ catch (ApiException<DeleteGraphError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.DeleteGraphAsResult(new DeleteGraphRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -533,6 +741,8 @@ catch (ApiException<DeleteGraphError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[DeleteGraphError](src/AmazonDetective/Errors/DeleteGraphError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteGraphError&gt;&gt; DeleteGraphAsResult(DeleteGraphRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -581,6 +791,30 @@ catch (ApiException<DeleteMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.DeleteMembersAsResult(new DeleteMembersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -599,6 +833,8 @@ catch (ApiException<DeleteMembersError> ex)
 **OnSuccess**: <code>[DeleteMembersResponse](src/AmazonDetective/Models/DeleteMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[DeleteMembersError](src/AmazonDetective/Errors/DeleteMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteMembersResponse, DeleteMembersError&gt;&gt; DeleteMembersAsResult(DeleteMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -647,6 +883,30 @@ catch (ApiException<GetMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.GetMembersAsResult(new GetMembersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -665,6 +925,8 @@ catch (ApiException<GetMembersError> ex)
 **OnSuccess**: <code>[GetMembersResponse](src/AmazonDetective/Models/GetMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[GetMembersError](src/AmazonDetective/Errors/GetMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMembersResponse, GetMembersError&gt;&gt; GetMembersAsResult(GetMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -713,6 +975,30 @@ catch (ApiException<ListDatasourcePackages2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.ListDatasourcePackages2AsResult(new ListDatasourcePackages2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDatasourcePackagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -731,6 +1017,8 @@ catch (ApiException<ListDatasourcePackages2Error> ex)
 **OnSuccess**: <code>[ListDatasourcePackagesResponse](src/AmazonDetective/Models/ListDatasourcePackagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListDatasourcePackages2Error](src/AmazonDetective/Errors/ListDatasourcePackages2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDatasourcePackagesResponse, ListDatasourcePackages2Error&gt;&gt; ListDatasourcePackages2AsResult(ListDatasourcePackages2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -779,6 +1067,30 @@ catch (ApiException<ListGraphsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.ListGraphsAsResult(new ListGraphsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGraphsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -797,6 +1109,8 @@ catch (ApiException<ListGraphsError> ex)
 **OnSuccess**: <code>[ListGraphsResponse](src/AmazonDetective/Models/ListGraphsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListGraphsError](src/AmazonDetective/Errors/ListGraphsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGraphsResponse, ListGraphsError&gt;&gt; ListGraphsAsResult(ListGraphsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -845,6 +1159,30 @@ catch (ApiException<ListMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.ListMembersAsResult(new ListMembersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -863,6 +1201,8 @@ catch (ApiException<ListMembersError> ex)
 **OnSuccess**: <code>[ListMembersResponse](src/AmazonDetective/Models/ListMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListMembersError](src/AmazonDetective/Errors/ListMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMembersResponse, ListMembersError&gt;&gt; ListMembersAsResult(ListMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -911,6 +1251,30 @@ catch (ApiException<StartMonitoringMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.StartMonitoringMemberAsResult(new StartMonitoringMemberRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -929,6 +1293,8 @@ catch (ApiException<StartMonitoringMemberError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[StartMonitoringMemberError](src/AmazonDetective/Errors/StartMonitoringMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, StartMonitoringMemberError&gt;&gt; StartMonitoringMemberAsResult(StartMonitoringMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -977,6 +1343,30 @@ catch (ApiException<UpdateDatasourcePackages2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GraphApi.UpdateDatasourcePackages2AsResult(new UpdateDatasourcePackages2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -995,6 +1385,8 @@ catch (ApiException<UpdateDatasourcePackages2Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[UpdateDatasourcePackages2Error](src/AmazonDetective/Errors/UpdateDatasourcePackages2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateDatasourcePackages2Error&gt;&gt; UpdateDatasourcePackages2AsResult(UpdateDatasourcePackages2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1047,6 +1439,30 @@ catch (ApiException<GetInvestigationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Investigations.GetInvestigationAsResult(new GetInvestigationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInvestigationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1065,6 +1481,8 @@ catch (ApiException<GetInvestigationError> ex)
 **OnSuccess**: <code>[GetInvestigationResponse](src/AmazonDetective/Models/GetInvestigationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[GetInvestigationError](src/AmazonDetective/Errors/GetInvestigationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInvestigationResponse, GetInvestigationError&gt;&gt; GetInvestigationAsResult(GetInvestigationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1113,6 +1531,30 @@ catch (ApiException<ListIndicatorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Investigations.ListIndicatorsAsResult(new ListIndicatorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIndicatorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1131,6 +1573,8 @@ catch (ApiException<ListIndicatorsError> ex)
 **OnSuccess**: <code>[ListIndicatorsResponse](src/AmazonDetective/Models/ListIndicatorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListIndicatorsError](src/AmazonDetective/Errors/ListIndicatorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIndicatorsResponse, ListIndicatorsError&gt;&gt; ListIndicatorsAsResult(ListIndicatorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1179,6 +1623,30 @@ catch (ApiException<ListInvestigationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Investigations.ListInvestigationsAsResult(new ListInvestigationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInvestigationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1197,6 +1665,8 @@ catch (ApiException<ListInvestigationsError> ex)
 **OnSuccess**: <code>[ListInvestigationsResponse](src/AmazonDetective/Models/ListInvestigationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListInvestigationsError](src/AmazonDetective/Errors/ListInvestigationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInvestigationsResponse, ListInvestigationsError&gt;&gt; ListInvestigationsAsResult(ListInvestigationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1245,6 +1715,30 @@ catch (ApiException<StartInvestigationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Investigations.StartInvestigationAsResult(new StartInvestigationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartInvestigationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1263,6 +1757,8 @@ catch (ApiException<StartInvestigationError> ex)
 **OnSuccess**: <code>[StartInvestigationResponse](src/AmazonDetective/Models/StartInvestigationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[StartInvestigationError](src/AmazonDetective/Errors/StartInvestigationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartInvestigationResponse, StartInvestigationError&gt;&gt; StartInvestigationAsResult(StartInvestigationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1311,6 +1807,30 @@ catch (ApiException<UpdateInvestigationStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Investigations.UpdateInvestigationStateAsResult(new UpdateInvestigationStateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1329,6 +1849,8 @@ catch (ApiException<UpdateInvestigationStateError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[UpdateInvestigationStateError](src/AmazonDetective/Errors/UpdateInvestigationStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateInvestigationStateError&gt;&gt; UpdateInvestigationStateAsResult(UpdateInvestigationStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1381,6 +1903,30 @@ catch (ApiException<AcceptInvitationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invitations.AcceptInvitationAsResult(new AcceptInvitationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1399,6 +1945,8 @@ catch (ApiException<AcceptInvitationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[AcceptInvitationError](src/AmazonDetective/Errors/AcceptInvitationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AcceptInvitationError&gt;&gt; AcceptInvitationAsResult(AcceptInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1447,6 +1995,30 @@ catch (ApiException<DisassociateMembershipError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invitations.DisassociateMembershipAsResult(new DisassociateMembershipRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1465,6 +2037,8 @@ catch (ApiException<DisassociateMembershipError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[DisassociateMembershipError](src/AmazonDetective/Errors/DisassociateMembershipError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateMembershipError&gt;&gt; DisassociateMembershipAsResult(DisassociateMembershipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1513,6 +2087,30 @@ catch (ApiException<ListInvitationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invitations.ListInvitationsAsResult(new ListInvitationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInvitationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1531,6 +2129,8 @@ catch (ApiException<ListInvitationsError> ex)
 **OnSuccess**: <code>[ListInvitationsResponse](src/AmazonDetective/Models/ListInvitationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListInvitationsError](src/AmazonDetective/Errors/ListInvitationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInvitationsResponse, ListInvitationsError&gt;&gt; ListInvitationsAsResult(ListInvitationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1579,6 +2179,30 @@ catch (ApiException<RejectInvitationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Invitations.RejectInvitationAsResult(new RejectInvitationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1597,6 +2221,8 @@ catch (ApiException<RejectInvitationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[RejectInvitationError](src/AmazonDetective/Errors/RejectInvitationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RejectInvitationError&gt;&gt; RejectInvitationAsResult(RejectInvitationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1649,6 +2275,30 @@ catch (ApiException<CreateMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.CreateMembers2AsResult(new CreateMembers2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1667,6 +2317,8 @@ catch (ApiException<CreateMembers2Error> ex)
 **OnSuccess**: <code>[CreateMembersResponse](src/AmazonDetective/Models/CreateMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[CreateMembers2Error](src/AmazonDetective/Errors/CreateMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMembersResponse, CreateMembers2Error&gt;&gt; CreateMembers2AsResult(CreateMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1715,6 +2367,30 @@ catch (ApiException<DeleteMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.DeleteMembers2AsResult(new DeleteMembers2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1733,6 +2409,8 @@ catch (ApiException<DeleteMembers2Error> ex)
 **OnSuccess**: <code>[DeleteMembersResponse](src/AmazonDetective/Models/DeleteMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[DeleteMembers2Error](src/AmazonDetective/Errors/DeleteMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteMembersResponse, DeleteMembers2Error&gt;&gt; DeleteMembers2AsResult(DeleteMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1781,6 +2459,30 @@ catch (ApiException<GetMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.GetMembers2AsResult(new GetMembers2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1799,6 +2501,8 @@ catch (ApiException<GetMembers2Error> ex)
 **OnSuccess**: <code>[GetMembersResponse](src/AmazonDetective/Models/GetMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[GetMembers2Error](src/AmazonDetective/Errors/GetMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMembersResponse, GetMembers2Error&gt;&gt; GetMembers2AsResult(GetMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1847,6 +2551,30 @@ catch (ApiException<ListMembers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.ListMembers2AsResult(new ListMembers2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1865,6 +2593,8 @@ catch (ApiException<ListMembers2Error> ex)
 **OnSuccess**: <code>[ListMembersResponse](src/AmazonDetective/Models/ListMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListMembers2Error](src/AmazonDetective/Errors/ListMembers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMembersResponse, ListMembers2Error&gt;&gt; ListMembers2AsResult(ListMembers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1913,6 +2643,30 @@ catch (ApiException<StartMonitoringMember2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.StartMonitoringMember2AsResult(new StartMonitoringMember2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1931,6 +2685,8 @@ catch (ApiException<StartMonitoringMember2Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[StartMonitoringMember2Error](src/AmazonDetective/Errors/StartMonitoringMember2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, StartMonitoringMember2Error&gt;&gt; StartMonitoringMember2AsResult(StartMonitoringMember2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1984,6 +2740,31 @@ catch (ApiException<DescribeOrganizationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Organizations.DescribeOrganizationConfigurationAsResult(
+    new DescribeOrganizationConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeOrganizationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2002,6 +2783,8 @@ catch (ApiException<DescribeOrganizationConfigurationError> ex)
 **OnSuccess**: <code>[DescribeOrganizationConfigurationResponse](src/AmazonDetective/Models/DescribeOrganizationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[DescribeOrganizationConfigurationError](src/AmazonDetective/Errors/DescribeOrganizationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeOrganizationConfigurationResponse, DescribeOrganizationConfigurationError&gt;&gt; DescribeOrganizationConfigurationAsResult(DescribeOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2050,6 +2833,30 @@ catch (ApiException<DisableOrganizationAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Organizations.DisableOrganizationAdminAccountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -2058,6 +2865,8 @@ catch (ApiException<DisableOrganizationAdminAccountError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[DisableOrganizationAdminAccountError](src/AmazonDetective/Errors/DisableOrganizationAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisableOrganizationAdminAccountError&gt;&gt; DisableOrganizationAdminAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2107,6 +2916,31 @@ catch (ApiException<EnableOrganizationAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Organizations.EnableOrganizationAdminAccountAsResult(
+    new EnableOrganizationAdminAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2125,6 +2959,8 @@ catch (ApiException<EnableOrganizationAdminAccountError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[EnableOrganizationAdminAccountError](src/AmazonDetective/Errors/EnableOrganizationAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, EnableOrganizationAdminAccountError&gt;&gt; EnableOrganizationAdminAccountAsResult(EnableOrganizationAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2173,6 +3009,31 @@ catch (ApiException<ListOrganizationAdminAccountsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Organizations.ListOrganizationAdminAccountsAsResult(
+    new ListOrganizationAdminAccountsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListOrganizationAdminAccountsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2191,6 +3052,8 @@ catch (ApiException<ListOrganizationAdminAccountsError> ex)
 **OnSuccess**: <code>[ListOrganizationAdminAccountsResponse](src/AmazonDetective/Models/ListOrganizationAdminAccountsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListOrganizationAdminAccountsError](src/AmazonDetective/Errors/ListOrganizationAdminAccountsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListOrganizationAdminAccountsResponse, ListOrganizationAdminAccountsError&gt;&gt; ListOrganizationAdminAccountsAsResult(ListOrganizationAdminAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2240,6 +3103,31 @@ catch (ApiException<UpdateOrganizationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Organizations.UpdateOrganizationConfigurationAsResult(
+    new UpdateOrganizationConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2258,6 +3146,8 @@ catch (ApiException<UpdateOrganizationConfigurationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[UpdateOrganizationConfigurationError](src/AmazonDetective/Errors/UpdateOrganizationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateOrganizationConfigurationError&gt;&gt; UpdateOrganizationConfigurationAsResult(UpdateOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2313,6 +3203,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2331,6 +3248,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonDetective/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonDetective/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2379,6 +3298,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2397,6 +3340,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonDetective/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2449,6 +3394,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2467,6 +3440,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDetective/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonDetective/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

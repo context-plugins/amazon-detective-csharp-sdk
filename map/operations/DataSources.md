@@ -11,6 +11,7 @@ Accessor: `client.DataSources` · Source: `src/AmazonDetective/Api/DataSources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetGraphMemberDatasources(BatchGetGraphMemberDatasourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetGraphMemberDatasourcesResponse`
+- **Result**: `Task<ApiResult<BatchGetGraphMemberDatasourcesResponse, BatchGetGraphMemberDatasourcesError>> BatchGetGraphMemberDatasourcesAsResult(BatchGetGraphMemberDatasourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetGraphMemberDatasourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.DataSources` · Source: `src/AmazonDetective/Api/DataSources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetMembershipDatasources(BatchGetMembershipDatasourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetMembershipDatasourcesResponse`
+- **Result**: `Task<ApiResult<BatchGetMembershipDatasourcesResponse, BatchGetMembershipDatasourcesError>> BatchGetMembershipDatasourcesAsResult(BatchGetMembershipDatasourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetMembershipDatasourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.DataSources` · Source: `src/AmazonDetective/Api/DataSources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListDatasourcePackages(ListDatasourcePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListDatasourcePackagesResponse`
+- **Result**: `Task<ApiResult<ListDatasourcePackagesResponse, ListDatasourcePackagesError>> ListDatasourcePackagesAsResult(ListDatasourcePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDatasourcePackagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.DataSources` · Source: `src/AmazonDetective/Api/DataSources.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateDatasourcePackages(UpdateDatasourcePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateDatasourcePackagesError>> UpdateDatasourcePackagesAsResult(UpdateDatasourcePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDatasourcePackagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
